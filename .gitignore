@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+build/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+
+# Python training module
+training/.venv/
+__pycache__/
+
+# Generated artifacts: teacher-labeled data and model weights. The generator and the
+# trainer reproduce these; they are far too large and too regenerable to version.
+data/
+training/out/
+training/llama.cpp/

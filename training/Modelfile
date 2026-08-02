@@ -1,0 +1,8 @@
+# Registers the distilled student with Ollama so it is served exactly like the teacher —
+# same daemon, same API, same client code. That is what lets one Java evaluator score
+# both models and makes the comparison a measurement rather than an argument.
+FROM ./out/student-q8_0.gguf
+
+# Greedy decoding, matched to the evaluator's own settings.
+PARAMETER temperature 0
+PARAMETER num_predict 200

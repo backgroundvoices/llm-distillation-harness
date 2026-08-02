@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.0'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    sourceCompatibility = '17'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation platform('org.springframework.ai:spring-ai-bom:2.0.0')
+
+    // Local Ollama. Two chat models here, not one: the teacher and the distilled student
+    // are both served by Ollama and swapped by name, so the same evaluator scores both.
+    implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+
+    // Jackson + an auto-configured ObjectMapper, to read/write the eval set and the
+    // JSONL training data handed to the Python trainer.
+    implementation 'org.springframework.boot:spring-boot-starter-json'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
